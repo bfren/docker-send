@@ -1,4 +1,4 @@
-FROM quay.io/bfren/node:node26-6.0.4
+FROM quay.io/bfren/node:node26-6.0.5
 
 LABEL org.opencontainers.image.source="https://github.com/bfren/docker-send"
 

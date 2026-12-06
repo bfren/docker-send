@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.6] - 2026-12-06
+
+### Changed
+
+- Base image updated to `bfren/node` [6.0.5](https://github.com/bfren/docker-node/blob/v6.0.5/CHANGELOG.md), which
+  moves to `bfren/alpine-s6` 7.1.0.
+
 ## [4.0.5] - 2026-12-03
 
 ### Changed
@@ -59,6 +66,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Images are built and published by the shared `bfren/docker` build workflow (`build.yml`), replacing the separate
   `dev.yml` and `publish.yml` workflows.
 
+[4.0.6]: https://github.com/bfren/docker-send/compare/v4.0.5...v4.0.6
 [4.0.5]: https://github.com/bfren/docker-send/compare/v4.0.4...v4.0.5
 [4.0.4]: https://github.com/bfren/docker-send/compare/v4.0.3...v4.0.4
 [4.0.3]: https://github.com/bfren/docker-send/compare/v4.0.2...v4.0.3

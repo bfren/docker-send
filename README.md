@@ -84,10 +84,10 @@ Images are published to Docker Hub (`bfren/send`) and Quay.io (`quay.io/bfren/se
 | `latest`           |               | You always want the newest image           |
 | `MAJOR`            | `4`           | You want updates, but not breaking changes |
 | `MINOR`            | `4.0`         | You want fixes only - **recommended**      |
-| `VERSION`          | `4.0.5`       | You want to pin this image exactly         |
+| `VERSION`          | `4.0.6`       | You want to pin this image exactly         |
 | `sendX`, `sendX.Y` | `send3.5`     | You want a Send version                    |
 | `sendX.Y.Z`        | `send3.5.1`   | You want an exact Send release             |
-| `sendX-VERSION`    | `send3-4.0.5` | You want to pin both                       |
+| `sendX-VERSION`    | `send3-4.0.6` | You want to pin both                       |
 
 A new `MAJOR` version means a breaking change. Before moving to one, read the [changelog](CHANGELOG.md), where each breaking change is marked **Breaking**.
 
