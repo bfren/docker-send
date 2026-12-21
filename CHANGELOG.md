@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.8] - 2026-12-21
+
+### Changed
+
+- Base image updated to `bfren/node` [6.0.7](https://github.com/bfren/docker-node/blob/v6.0.7/CHANGELOG.md), which
+  moves from Alpine 3.24 to 3.25, npm 11 to 12, and Nushell 0.117 to 0.118.0 - your own Nushell scripts may need
+  changes. Send stays on 3.5.1.
+
+### Security
+
+- Node.js updated from 26.13.1 to [26.15.1](https://github.com/nodejs/node/releases/tag/v26.15.1), which includes the
+  security fixes in [26.15.0](https://github.com/nodejs/node/releases/tag/v26.15.0) that 4.0.7 could not include.
+
 ## [4.0.7] - 2026-12-16
 
 ### Security
@@ -74,6 +87,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Images are built and published by the shared `bfren/docker` build workflow (`build.yml`), replacing the separate
   `dev.yml` and `publish.yml` workflows.
 
+[4.0.8]: https://github.com/bfren/docker-send/compare/v4.0.7...v4.0.8
 [4.0.7]: https://github.com/bfren/docker-send/compare/v4.0.6...v4.0.7
 [4.0.6]: https://github.com/bfren/docker-send/compare/v4.0.5...v4.0.6
 [4.0.5]: https://github.com/bfren/docker-send/compare/v4.0.4...v4.0.5
