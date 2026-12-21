@@ -8,5 +8,8 @@
 # stop at the first failure, so a failed install fails the build
 set -e
 
+# npm 12 blocks git dependencies by default, and Send needs one of its own at runtime: configstore
+export npm_config_allow_git=root
+
 npm ci --omit=dev
 npm cache clean --force

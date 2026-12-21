@@ -84,14 +84,14 @@ Images are published to Docker Hub (`bfren/send`) and Quay.io (`quay.io/bfren/se
 | `latest`           |               | You always want the newest image           |
 | `MAJOR`            | `4`           | You want updates, but not breaking changes |
 | `MINOR`            | `4.0`         | You want fixes only - **recommended**      |
-| `VERSION`          | `4.0.7`       | You want to pin this image exactly         |
+| `VERSION`          | `4.0.8`       | You want to pin this image exactly         |
 | `sendX`, `sendX.Y` | `send3.5`     | You want a Send version                    |
-| `sendX.Y.Z`        | `send3.5.1`   | You want an exact Send release             |
-| `sendX-VERSION`    | `send3-4.0.7` | You want to pin both                       |
+| `sendX.Y.Z`        | `send3.5.2`   | You want an exact Send release             |
+| `sendX-VERSION`    | `send3-4.0.8` | You want to pin both                       |
 
 A new `MAJOR` version means a breaking change. Before moving to one, read the [changelog](CHANGELOG.md), where each breaking change is marked **Breaking**.
 
-This version of the image includes Send 3.5.1, on Node.js 26.
+This version of the image includes Send 3.5.2, on Node.js 26.
 
 ## Configuration
 
@@ -152,7 +152,11 @@ The health check is the base image's, which checks cron (and so the hourly clean
 
 ### The container stops straight after starting
 
-Check `docker logs <container>`. `BF_SEND_URI cannot be empty` means it isn't set. Otherwise Send itself failed - often because it can't reach Redis.
+Check `docker logs <container>`. `BF_SEND_URI cannot be empty` means it isn't set. Otherwise Send itself failed, and the log shows why.
+
+### Every upload and download fails
+
+Send probably can't reach Redis. It keeps running and trying to reconnect, but requests fail until Redis is back. Check that Redis is running, and that `BF_SEND_REDIS_HOST` is its name.
 
 ### Uploads start but never finish
 

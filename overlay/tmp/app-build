@@ -8,6 +8,10 @@
 # stop at the first failure, so a failed install fails the build with its own error
 set -e
 
+# npm 12 blocks git dependencies by default, and Send has two: configstore and webcrypto-core
+# (webcrypto-core belongs to another dependency, so "root" is not enough)
+export npm_config_allow_git=all
+
 PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true npm ci
 # audit fix exits non-zero when vulnerabilities remain that it cannot fix - that should not stop the build
 npm audit fix || echo "npm audit fix could not fix every vulnerability."
