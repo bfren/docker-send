@@ -11,7 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Base image updated to `bfren/node` [6.0.7](https://github.com/bfren/docker-node/blob/v6.0.7/CHANGELOG.md), which
   moves from Alpine 3.24 to 3.25, npm 11 to 12, and Nushell 0.117 to 0.118.0 - your own Nushell scripts may need
-  changes. Send stays on 3.5.1.
+  changes.
+
+### Fixed
+
+- Send updated from 3.5.1 to [3.5.2](https://github.com/timvisee/send/compare/v3.5.1...v3.5.2), which keeps trying to
+  reconnect to Redis after a long outage, so the container no longer needs restarting. An upload whose details can't be
+  saved to Redis now fails, instead of leaving a file that can't be downloaded.
 
 ### Security
 
