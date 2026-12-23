@@ -42,8 +42,17 @@ export def install__source_is_read_only_and_owned_by_node [] {
 #======================================================================================================================
 
 export def scripts__parse [] {
-    for path in ["/etc/periodic/hourly/send-cleanup" "/etc/bf/init.d/20-env.nu" "/etc/bf/init.d/21-conf.nu"] {
+    for path in ["/usr/bin/bf/send-cleanup" "/etc/bf/init.d/20-env.nu" "/etc/bf/init.d/21-conf.nu"] {
         let result = ^$nu.current-exe --no-config-file --commands $"nu-check ($path)" | complete
         assert equal "true" ($result.stdout | str trim) $"($path) does not parse: ($result.stderr)"
     }
+}
+
+
+#======================================================================================================================
+# cron
+#======================================================================================================================
+
+export def cron__cleanup_does_not_run_as_root [] {
+    assert (open --raw /etc/periodic/hourly/send-cleanup | str contains "s6-setuidgid node send-cleanup")
 }

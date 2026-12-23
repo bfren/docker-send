@@ -1,8 +1,11 @@
-#!/usr/bin/nu
+#!/bin/withenv sh
 
-use bf
-use bf-send
-bf env load -x
+set -euo pipefail
 
-# Remove all expired files from uploads directory
-def main [] { bf-send cleanup }
+
+#======================================================================================================================
+# Call send-cleanup executable - cron runs this as root, but node owns the uploads, so it does not need root (this is a
+# separate executable because only root can read /etc/periodic)
+#======================================================================================================================
+
+s6-setuidgid node send-cleanup

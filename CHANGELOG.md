@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.9] - 2026-12-23
+
+### Changed
+
+- Base image updated to `bfren/node` [6.0.8](https://github.com/bfren/docker-node/blob/v6.0.8/CHANGELOG.md), which
+  includes `tzdata`, so setting `BF_TZ` no longer needs network access when the container starts.
+
+### Security
+
+- The hourly clean-up of expired files runs as `node` instead of root
+  ([docker-alpine-s6#228](https://github.com/bfren/docker-alpine-s6/issues/228)).
+
 ## [4.0.8] - 2026-12-21
 
 ### Changed
@@ -93,6 +105,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Images are built and published by the shared `bfren/docker` build workflow (`build.yml`), replacing the separate
   `dev.yml` and `publish.yml` workflows.
 
+[4.0.9]: https://github.com/bfren/docker-send/compare/v4.0.8...v4.0.9
 [4.0.8]: https://github.com/bfren/docker-send/compare/v4.0.7...v4.0.8
 [4.0.7]: https://github.com/bfren/docker-send/compare/v4.0.6...v4.0.7
 [4.0.6]: https://github.com/bfren/docker-send/compare/v4.0.5...v4.0.6
