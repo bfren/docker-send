@@ -178,4 +178,4 @@ Files are deleted by the hourly cleanup, and `DAYS` is whole days, so a file can
 
 ## Copyright
 
-> Copyright (c) 2022-2026 [bfren](https://bfren.dev) (unless otherwise stated)
+> Copyright (c) 2022-2027 [bfren](https://bfren.dev) (unless otherwise stated)
